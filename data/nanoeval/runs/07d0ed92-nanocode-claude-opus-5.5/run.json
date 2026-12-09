@@ -1,0 +1,60 @@
+{
+  "run_id": "07d0ed92-a234-41c9-9d90-b7f6c97a4975",
+  "short_id": "07d0ed92",
+  "description": "Nanocode + Claude Opus 5.5 (nc-claude adapter)",
+  "eval": {
+    "name": "terminal-bench-4.1-cpu",
+    "version": "6ebdcaf5f0cb8861e27cc2a04e844f32538c0b4e8a541bb91e45159f6db28edb"
+  },
+  "state": "running",
+  "created_at_ms": 1796768645386,
+  "finished_at_ms": null,
+  "rerun_of": null,
+  "nanocode_pins": {
+    "hands": [
+      "nanocode-cli-37fc0e8"
+    ],
+    "harness": "nanocode-ts build-e2c39f6"
+  },
+  "agents": [
+    {
+      "id": "nc-claude-opus",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "thinking": "max"
+    }
+  ],
+  "limits": {
+    "attachSec": 60,
+    "claims": 3,
+    "leaseSec": 60,
+    "noDeadline": true,
+    "setupSec": 3600,
+    "stepRetries": 3
+  },
+  "web_blocklist": null,
+  "counts": {
+    "total": 310,
+    "passed": 211,
+    "failed": 94,
+    "errored": 5
+  },
+  "spend": {
+    "model_usd": 4177.942275799987,
+    "tools_usd": 1.03,
+    "listed_responses": 33245,
+    "unpriced_responses": 551,
+    "uncosted_attempts": 11
+  },
+  "configured_prices_per_1m": {
+    "claude-opus-5-5": {
+      "cachedUsd": 0.2,
+      "inputUsd": 4,
+      "outputUsd": 20,
+      "writeUsd": {
+        "fiveMinutes": 5,
+        "oneHour": 8
+      }
+    }
+  }
+}

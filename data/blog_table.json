@@ -1,0 +1,197 @@
+[
+  {
+    "pair_id": "nanocode-gpt-6.2-astra",
+    "harness": "Nanocode",
+    "harness_detail": "Nanocode (nc-codex adapter, nanocode-ts build-18a755f / nanocode-cli-1a946f3)",
+    "model": "GPT-6.2 Astra",
+    "model_id": "gpt-6.2-astra",
+    "effort": "max",
+    "source": "nanoeval",
+    "runs": [
+      "3ae21058-nanocode-gpt-6.2-astra"
+    ],
+    "agent_id": "nc-codex-astra",
+    "cost_method": "token_list_pricing",
+    "expected": {
+      "passed": 212,
+      "total": 310,
+      "pass_rate_pct": 68.4,
+      "cost_per_pass_usd": 6.9
+    }
+  },
+  {
+    "pair_id": "pi-1.8-gpt-6.2-astra",
+    "harness": "Pi 1.8",
+    "harness_detail": "Pi 1.8.0 (badlogic/pi-mono v1.8.0, stitched across 6 sequential retry runs)",
+    "model": "GPT-6.2 Astra",
+    "model_id": "gpt-6.2-astra",
+    "effort": "max",
+    "source": "nanoeval_stitched",
+    "runs": [
+      "1cb0d57b-pi-1.8-gpt-6.2-r1",
+      "67eeb7de-pi-1.8-gpt-6.2-r2",
+      "050d1281-pi-1.8-gpt-6.2-r3",
+      "5641c7c4-pi-1.8-gpt-6.2-r4",
+      "1d584e30-pi-1.8-gpt-6.2-r5",
+      "2c228d21-pi-1.8-gpt-6.2-r6"
+    ],
+    "agent_id": "pi-astra",
+    "cost_method": "token_list_pricing_stitched",
+    "expected": {
+      "passed": 212,
+      "total": 310,
+      "pass_rate_pct": 68.4,
+      "cost_per_pass_usd": 6.09
+    }
+  },
+  {
+    "pair_id": "codex-gpt-6.2-astra",
+    "harness": "Codex",
+    "harness_detail": "Codex CLI (codex 0.169.0 via Harbor Hub Terminal-Bench 4.1.0)",
+    "model": "GPT-6.2 Astra",
+    "model_id": "gpt-6.2-astra",
+    "effort": "max",
+    "source": "harbor",
+    "harbor_dir": "codex-gpt-6.2-astra",
+    "cost_method": "harbor_row_total_cost_over_successes",
+    "expected": {
+      "passed": 194,
+      "total": 310,
+      "pass_rate_pct": 62.6,
+      "cost_per_pass_usd": 6.87
+    }
+  },
+  {
+    "pair_id": "nanocode-gpt-6.2-sol",
+    "harness": "Nanocode",
+    "harness_detail": "Nanocode (nc-codex adapter, nanocode-ts build-18a755f / nanocode-cli-1a946f3)",
+    "model": "GPT-6.2 Sol",
+    "model_id": "gpt-6.2-sol",
+    "effort": "max",
+    "source": "nanoeval",
+    "runs": [
+      "731a3429-nanocode-gpt-6.2-sol"
+    ],
+    "agent_id": "nc-codex-sol",
+    "cost_method": "token_list_pricing",
+    "expected": {
+      "passed": 200,
+      "total": 310,
+      "pass_rate_pct": 64.5,
+      "cost_per_pass_usd": 1.66
+    }
+  },
+  {
+    "pair_id": "pi-1.8-gpt-6.2-sol",
+    "harness": "Pi 1.8",
+    "harness_detail": "Pi 1.8.0 (badlogic/pi-mono v1.8.0, stitched across 6 sequential retry runs)",
+    "model": "GPT-6.2 Sol",
+    "model_id": "gpt-6.2-sol",
+    "effort": "max",
+    "source": "nanoeval_stitched",
+    "runs": [
+      "1cb0d57b-pi-1.8-gpt-6.2-r1",
+      "67eeb7de-pi-1.8-gpt-6.2-r2",
+      "050d1281-pi-1.8-gpt-6.2-r3",
+      "5641c7c4-pi-1.8-gpt-6.2-r4",
+      "1d584e30-pi-1.8-gpt-6.2-r5",
+      "2c228d21-pi-1.8-gpt-6.2-r6"
+    ],
+    "agent_id": "pi-sol",
+    "cost_method": "token_list_pricing_stitched",
+    "expected": {
+      "passed": 196,
+      "total": 310,
+      "pass_rate_pct": 63.2,
+      "cost_per_pass_usd": 1.82
+    }
+  },
+  {
+    "pair_id": "codex-gpt-6.2-sol",
+    "harness": "Codex",
+    "harness_detail": "Codex CLI (codex 0.169.0 via Harbor Hub Terminal-Bench 4.1.0)",
+    "model": "GPT-6.2 Sol",
+    "model_id": "gpt-6.2-sol",
+    "effort": "max",
+    "source": "harbor",
+    "harbor_dir": "codex-gpt-6.2-sol",
+    "cost_method": "harbor_row_total_cost_over_successes",
+    "expected": {
+      "passed": 195,
+      "total": 310,
+      "pass_rate_pct": 62.9,
+      "cost_per_pass_usd": 1.72
+    }
+  },
+  {
+    "pair_id": "nanocode-claude-opus-5.5",
+    "harness": "Nanocode",
+    "harness_detail": "Nanocode (nc-claude adapter, nanocode-ts build-e2c39f6 / nanocode-cli-37fc0e8)",
+    "model": "Claude Opus 5.5",
+    "model_id": "claude-opus-5-5",
+    "effort": "max",
+    "source": "nanoeval",
+    "runs": [
+      "07d0ed92-nanocode-claude-opus-5.5"
+    ],
+    "agent_id": "nc-claude-opus",
+    "cost_method": "run_metered_model_usd",
+    "expected": {
+      "passed": 211,
+      "total": 310,
+      "pass_rate_pct": 68.1,
+      "cost_per_pass_usd": 19.8
+    }
+  },
+  {
+    "pair_id": "claude-code-claude-opus-5.5",
+    "harness": "Claude Code",
+    "harness_detail": "Claude Code (claude-code 2.1.284 via Harbor Hub Terminal-Bench 4.1.0)",
+    "model": "Claude Opus 5.5",
+    "model_id": "claude-opus-5-5",
+    "effort": "max",
+    "source": "harbor",
+    "harbor_dir": "claude-code-opus-5.5",
+    "cost_method": "harbor_row_total_cost_over_successes",
+    "expected": {
+      "passed": 202,
+      "total": 310,
+      "pass_rate_pct": 65.2,
+      "cost_per_pass_usd": 21.74
+    }
+  },
+  {
+    "pair_id": "claude-code-claude-fable-5.2",
+    "harness": "Claude Code",
+    "harness_detail": "Claude Code (claude-code 2.1.321 via Harbor Hub Terminal-Bench 4.1.0)",
+    "model": "Claude Fable 5.2",
+    "model_id": "claude-fable-5-2",
+    "effort": "max",
+    "source": "harbor",
+    "harbor_dir": "claude-code-fable-5.2",
+    "cost_method": "harbor_row_total_cost_over_successes",
+    "expected": {
+      "passed": 199,
+      "total": 310,
+      "pass_rate_pct": 64.2,
+      "cost_per_pass_usd": 76.0
+    }
+  },
+  {
+    "pair_id": "claude-code-claude-sonnet-5.5",
+    "harness": "Claude Code",
+    "harness_detail": "Claude Code (claude-code 2.1.284 via Harbor Hub Terminal-Bench 4.1.0)",
+    "model": "Claude Sonnet 5.5",
+    "model_id": "claude-sonnet-5-5",
+    "effort": "max",
+    "source": "harbor",
+    "harbor_dir": "claude-code-sonnet-5.5",
+    "cost_method": "harbor_row_total_cost_over_successes",
+    "expected": {
+      "passed": 194,
+      "total": 310,
+      "pass_rate_pct": 62.6,
+      "cost_per_pass_usd": 34.76
+    }
+  }
+]

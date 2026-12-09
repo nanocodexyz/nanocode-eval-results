@@ -1,0 +1,24 @@
+{
+  "currency": "USD",
+  "unit": "per_1m_tokens",
+  "notes": "Official API list token pricing used for cost/pass reconciliation on nanoeval OpenAI runs (where uncached input = input_tokens - cached_tokens). Nanocode + Claude Opus 5.5 (07d0ed92) uses nanoeval's exact metered run spend (spend.model_usd, pricing each request at Anthropic's exact 5m vs 1h cache-write TTL). Harbor Hub baselines use Harbor's published row-level total_cost_usd / successes.",
+  "models": {
+    "gpt-6.2-astra": {
+      "uncached_input_usd": 8.0,
+      "cached_input_usd": 0.4,
+      "output_usd": 40.0
+    },
+    "gpt-6.2-sol": {
+      "uncached_input_usd": 2.0,
+      "cached_input_usd": 0.1,
+      "output_usd": 10.0
+    },
+    "claude-opus-5-5": {
+      "uncached_input_usd": 4.0,
+      "cached_input_usd": 0.2,
+      "output_usd": 20.0,
+      "cache_write_5m_usd": 5.0,
+      "cache_write_1h_usd": 8.0
+    }
+  }
+}

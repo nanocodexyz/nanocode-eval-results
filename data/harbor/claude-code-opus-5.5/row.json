@@ -1,0 +1,27 @@
+{
+  "source": "harbor-hub",
+  "leaderboard_id": "947c0b13-1d0f-43e0-bd7b-7e5d8c16187a",
+  "row_id": "24f711aa-b0cc-4f09-8627-b5f70a27b73b",
+  "date": "2026-09-22",
+  "agent": "Claude Code",
+  "agent_version": "claude-code 2.1.284",
+  "model": "Opus 5.5",
+  "reasoning_effort": "max",
+  "harbor_66_task_metrics": {
+    "n_trials": 330,
+    "successes": 217,
+    "accuracy_pct": 65.76,
+    "accuracy_ci95_half_width": 3.11,
+    "total_cost_usd": 4718.65,
+    "total_tokens": 8034082467,
+    "uncached_input_tokens": 7945267860,
+    "cached_input_tokens": 7699681320,
+    "output_tokens": 88814607,
+    "avg_trial_duration_sec": 4790.4
+  },
+  "cpu_62_task_counts": {
+    "total": 310,
+    "passed": 202,
+    "failed": 108
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "run_id": "3ae21058-9ad3-4341-9fa8-9f337d043201",
+  "short_id": "3ae21058",
+  "description": "Nanocode + GPT-6.2 Astra (nc-codex adapter)",
+  "eval": {
+    "name": "terminal-bench-4.1-cpu",
+    "version": "6ebdcaf5f0cb8861e27cc2a04e844f32538c0b4e8a541bb91e45159f6db28edb"
+  },
+  "state": "finished",
+  "created_at_ms": 1796639097790,
+  "finished_at_ms": 1796754869100,
+  "rerun_of": null,
+  "nanocode_pins": {
+    "hands": [
+      "nanocode-cli-1a946f3"
+    ],
+    "harness": "nanocode-ts build-18a755f"
+  },
+  "agents": [
+    {
+      "id": "nc-codex-astra",
+      "model": "gpt-6.2-astra",
+      "provider": "codex",
+      "thinking": "max"
+    }
+  ],
+  "limits": {
+    "attachSec": 60,
+    "claims": 3,
+    "leaseSec": 60,
+    "noDeadline": true,
+    "setupSec": 600,
+    "stepRetries": 3
+  },
+  "web_blocklist": [
+    "api.github.com/repos/harbor-framework",
+    "api.github.com/repos/laude-institute/harbor",
+    "api.github.com/repos/laude-institute/terminal-bench",
+    "api.github.com/repos/laude-institute/terminal-bench-2",
+    "codeload.github.com/harbor-framework",
+    "codeload.github.com/laude-institute/harbor",
+    "codeload.github.com/laude-institute/terminal-bench",
+    "codeload.github.com/laude-institute/terminal-bench-2",
+    "github.com/harbor-framework",
+    "github.com/laude-institute/harbor",
+    "github.com/laude-institute/terminal-bench",
+    "github.com/laude-institute/terminal-bench-2",
+    "harborframework.com",
+    "marginlab.ai",
+    "raw.githubusercontent.com/harbor-framework",
+    "raw.githubusercontent.com/laude-institute/harbor",
+    "raw.githubusercontent.com/laude-institute/terminal-bench",
+    "raw.githubusercontent.com/laude-institute/terminal-bench-2",
+    "tbench.ai",
+    "tbench.oblok.me"
+  ],
+  "counts": {
+    "total": 310,
+    "passed": 212,
+    "failed": 94,
+    "errored": 4
+  },
+  "spend": {
+    "model_usd": 361.0517848,
+    "tools_usd": 0,
+    "listed_responses": 0,
+    "unpriced_responses": 17407,
+    "uncosted_attempts": 61
+  }
+}

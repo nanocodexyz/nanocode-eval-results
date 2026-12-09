@@ -1,0 +1,27 @@
+{
+  "source": "harbor-hub",
+  "leaderboard_id": "947c0b13-1d0f-43e0-bd7b-7e5d8c16187a",
+  "row_id": "2ee86a5a-01da-47d9-8d54-4e2a6829915a",
+  "date": "2026-11-17",
+  "agent": "Codex",
+  "agent_version": "codex 0.169.0",
+  "model": "GPT-6.2 Astra",
+  "reasoning_effort": "max",
+  "harbor_66_task_metrics": {
+    "n_trials": 330,
+    "successes": 205,
+    "accuracy_pct": 62.12,
+    "accuracy_ci95_half_width": 2.3,
+    "total_cost_usd": 1409.14,
+    "total_tokens": 1115258588,
+    "uncached_input_tokens": 1098793512,
+    "cached_input_tokens": 1066174201,
+    "output_tokens": 16465076,
+    "avg_trial_duration_sec": 1349.5
+  },
+  "cpu_62_task_counts": {
+    "total": 310,
+    "passed": 194,
+    "failed": 116
+  }
+}

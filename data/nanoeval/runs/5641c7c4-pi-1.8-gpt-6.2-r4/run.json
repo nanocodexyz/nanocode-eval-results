@@ -1,0 +1,72 @@
+{
+  "run_id": "5641c7c4-2ef3-40c1-a06f-70a39edfdb06",
+  "short_id": "5641c7c4",
+  "description": "Pi 1.8.0 + GPT-6.2 Astra & Sol (retry run 4 of 6)",
+  "eval": {
+    "name": "terminal-bench-4.1-cpu",
+    "version": "6ebdcaf5f0cb8861e27cc2a04e844f32538c0b4e8a541bb91e45159f6db28edb"
+  },
+  "state": "finished",
+  "created_at_ms": 1796446753865,
+  "finished_at_ms": 1796449059148,
+  "rerun_of": {
+    "run": "050d1281-3be3-4a65-94ed-7147d1b807f8",
+    "select": "errored"
+  },
+  "nanocode_pins": {
+    "hands": [
+      "nanocode-cli-1a946f3"
+    ],
+    "harness": "nanocode-ts build-e792f2a"
+  },
+  "agents": [
+    {
+      "api": "responses",
+      "id": "pi-sol",
+      "model": "gpt-6.2-sol",
+      "provider": "pi",
+      "thinking": "max"
+    },
+    {
+      "api": "responses",
+      "id": "pi-astra",
+      "model": "gpt-6.2-astra",
+      "provider": "pi",
+      "thinking": "max"
+    }
+  ],
+  "limits": {
+    "attachSec": 60,
+    "claims": 3,
+    "leaseSec": 60,
+    "noDeadline": true,
+    "setupSec": 600,
+    "stepRetries": 3
+  },
+  "web_blocklist": null,
+  "counts": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
+    "errored": 0
+  },
+  "spend": {
+    "model_usd": 10.988890800000002,
+    "tools_usd": 0,
+    "listed_responses": 183,
+    "unpriced_responses": 0,
+    "uncosted_attempts": 0
+  },
+  "configured_prices_per_1m": {
+    "gpt-6.2-sol": {
+      "cachedUsd": 0.1,
+      "inputUsd": 2,
+      "outputUsd": 10
+    },
+    "gpt-6.2-astra": {
+      "cachedUsd": 0.4,
+      "inputUsd": 8,
+      "outputUsd": 40
+    }
+  }
+}
