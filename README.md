@@ -1,8 +1,8 @@
 # nanocode-eval-results
 
-Raw per-trial evaluation data and standalone verification script for the Terminal-Bench 4.1 CPU results reported in the Nanocode 1.0 blog post.
+Raw per-trial evaluation outcomes and a standalone recomputation script (`verify.py`) for the Terminal-Bench 4.1 62-task CPU subset results reported in the Nanocode 1.0 blog post.
 
-Every pass rate, trial count, error count, and cost per pass in the blog table is recomputed directly from the raw trial records in `data/`.
+Every pass rate, trial count, error count, and cost per pass in the 10-pair table is recomputed directly from the published trial records in `data/` (`verify.py` verifies internal consistency against `data/blog_table.json`; `scripts/plot_tb41.py` generates the chart with 20,000-resample task-clustered 95% bootstrap CIs).
 
 ## Quick verification
 
@@ -23,7 +23,7 @@ python3 verify.py --json
 | Harness | Model | Pass rate (310 trials) | Errored | Spend (USD) | Cost / pass | Source |
 |---|---|---:|---:|---:|---:|---|
 | Nanocode (`nc-codex`) | GPT-6.2 Astra | 68.4% (212/310) | 4 | $1,462.99 | $6.90 | Single `nanoeval` run (`3ae21058`) |
-| Pi 1.8 | GPT-6.2 Astra | 68.4% (212/310, 6 retry runs) | 0 | $1,290.23 | $6.09 | 6 stitched `nanoeval` runs (`1cb0d57b`–`2c228d21`) |
+| Pi 1.8 | GPT-6.2 Astra | 68.4% (212/310, 5 infra-retry runs) | 0 | $1,290.23 | $6.09 | 6 stitched `nanoeval` runs (`1cb0d57b`–`2c228d21`) |
 | Codex | GPT-6.2 Astra | 62.6% (194/310) | 0 | $1,409.14* | $6.87* | Harbor Hub (`2ee86a5a`, 62 CPU subset) |
 | Nanocode (`nc-codex`) | GPT-6.2 Sol | 64.5% (200/310) | 1 | $331.88 | $1.66 | Single `nanoeval` run (`731a3429`) |
 | Pi 1.8 | GPT-6.2 Sol | 63.2% (196/310) | 0 | $355.75 | $1.82 | 6 stitched `nanoeval` runs (`1cb0d57b`–`2c228d21`) |
@@ -63,12 +63,13 @@ python3 verify.py --json
    - Nanocode + GPT-6.2 Astra (`3ae21058`): 212 passed, 94 failed, 4 errored (310 total).
    - Nanocode + GPT-6.2 Sol (`731a3429`): 200 passed, 109 failed, 1 errored (310 total).
    - Nanocode + Claude Opus 5.5 (`07d0ed92`): 211 passed, 94 failed, 5 unfinished/errored (310 total).
-2. **Pi 1.8 stitching (6 sequential runs).** The initial Pi 1.8 run (`1cb0d57b`) hit container/relay errors; five sequential retry runs (`67eeb7de`, `050d1281`, `5641c7c4`, `1d584e30`, `2c228d21`) retried errored slots. All 1,301 raw attempts across all 6 runs are preserved unmodified under `data/nanoeval/runs/`. Stitching selects the latest settled (`passed` or `failed`) attempt for each `(task, repeat)` slot across the 6 runs (yielding 310/310 settled trials with 0 errors for both Astra and Sol). Cost/pass in the blog table sums list-priced token spend across the 310 stitched settled trials ($1,290.23 / 212 = $6.09/pass for Astra; $355.75 / 196 = $1.82/pass for Sol). Running `python3 verify.py --json` also reports the total spend across all 6 raw runs including retried errored attempts ($1,525.49 / 212 = $7.20/pass for Astra; $426.86 / 196 = $2.18/pass for Sol).
+2. **Pi 1.8 stitching (1 initial + 5 infra-retry runs).** The initial Pi 1.8 run (`1cb0d57b`) hit `nanoeval` infrastructure errors (container proxy overload and a sandbox `slot.sh` unbound-variable bug, since fixed); five follow-up runs (`67eeb7de`, `050d1281`, `5641c7c4`, `1d584e30` [Sol-only], `2c228d21`) retried infra-errored slots (first-attempt-only pass rate in `1cb0d57b` before infra retries was 34.2% Astra / 36.1% Sol). All 1,301 raw attempts across all 6 runs are preserved unmodified under `data/nanoeval/runs/`. Stitching selects the latest settled (`passed` or `failed`) attempt for each `(task, repeat)` slot across the 6 runs (yielding 310/310 settled trials with 0 errors for both Astra and Sol). Cost/pass in the blog table sums list-priced token spend across the 310 stitched settled trials ($1,290.23 / 212 = $6.09/pass for Astra; $355.75 / 196 = $1.82/pass for Sol). Running `python3 verify.py --json` also reports the total spend across all 6 raw runs including retried errored attempts ($1,525.49 / 212 = $7.20/pass for Astra; $426.86 / 196 = $2.18/pass for Sol).
 3. **Token pricing & cost per pass.**
    - **OpenAI (`nanoeval` runs):** Recomputed directly from per-trial `input_tokens`, `cached_tokens`, and `output_tokens` using official list pricing in [`data/pricing.json`](data/pricing.json) (`gpt-6.2-astra`: $8.00 / $0.40 / $40.00 per 1M uncached input / cached input / output; `gpt-6.2-sol`: $2.00 / $0.10 / $10.00 per 1M).
    - **Claude Opus 5.5 (`07d0ed92`):** Uses `nanoeval`'s run-level metered `spend.model_usd` ($4,177.94 across all 310 attempts, including spend from the 5 unfinished rows), because Anthropic prompt caching mixes 5-minute ($5/1M) and 1-hour ($8/1M) cache-write TTLs per request.
    - **Harbor Hub baselines:** All 330 individual trial rows per baseline (66 tasks × 5 repeats) are included under `data/harbor/` with `cpu_subset: true|false`. Pass rates are recomputed strictly over the 310 CPU trials; cost per pass uses Harbor's published `total_cost_usd / successes` from `row.json`.
-4. **Anti-contamination blocklist.** All `nanoeval` runs blocked benchmark and leaderboard domains at the network layer (recorded in each `run.json` under `web_blocklist`).
+4. **Anti-contamination blocklist.** The two `nc-codex` runs (`3ae21058` and `731a3429`) ran with the 20-domain benchmark/leaderboard blocklist enabled (recorded in `run.json` under `web_blocklist`). The six Pi 1.8 runs (`1cb0d57b`–`2c228d21`) and the `nc-claude` Opus 5.5 run (`07d0ed92`) have `web_blocklist: null` in `run.json`.
+5. **Cross-infrastructure comparison.** Nanocode and Pi 1.8 ran on `nanoeval` (`ns` sandboxes); Codex and Claude Code baselines are Harbor Hub leaderboard rows run on Docker infrastructure on earlier dates. Consistent token × list recomputation over Harbor's reported 66-task token totals yields $6.57/pass (Codex Astra) and $1.64/pass (Codex Sol), vs. Harbor's published $6.87 and $1.72.
 
 ## Repository layout
 
